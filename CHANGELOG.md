@@ -8,6 +8,14 @@ This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Changed
 
+- **Python 3.14 and 3.15 are supported and tested.** The classifiers and the
+  `ci.yml` matrix stopped at 3.13 while 3.15 is current; both versions are added, taking
+  the matrix from 12 legs to 18 across ubuntu, macos and windows. `requires-python` stays
+  `>=3.10`, since it is a floor and was already correct. The package has no runtime
+  dependencies — all ten source modules import only the standard library — so there was
+  nothing else to advance. Verified on both runtimes outside the sandbox: ruff 0.17.7 clean,
+  mypy 2.4.1 clean over 11 source files, 136 tests passed and 1 skipped (`pwsh` absent from
+  the machine), and `scripts/bundle.py --check` reproducible.
 - The planned CI matrix in `docs/SPEC.md` names `macos-15` instead of `macos-14`, which GitHub
   retires on 2026-11-02.
 
